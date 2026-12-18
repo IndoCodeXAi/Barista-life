@@ -13,13 +13,13 @@ var _terracotta: StandardMaterial3D
 
 
 func _ready() -> void:
-	_wood = _material(Color("#996541"))
-	_dark_wood = _material(Color("#573a2b"))
-	_cream = _material(Color("#e8d9bf"))
-	_wall_material = _material(Color("#d8c6a9"))
-	_green = _material(Color("#527448"))
-	_metal = _material(Color("#777d7c"), 0.28)
-	_terracotta = _material(Color("#b66f55"))
+	_wood = _material(Color("#a67a58"))
+	_dark_wood = _material(Color("#6b4a3a"))
+	_cream = _material(Color("#ece0c8"))
+	_wall_material = _material(Color("#e0cfb4"))
+	_green = _material(Color("#6a8a5c"))
+	_metal = _material(Color("#8a908f"), 0.28)
+	_terracotta = _material(Color("#c0826a"))
 	_build_lighting()
 	_build_room()
 	_build_counter()
@@ -30,26 +30,29 @@ func _ready() -> void:
 func _build_lighting() -> void:
 	var world_environment := WorldEnvironment.new()
 	var environment := Environment.new()
-	environment.background_mode = Environment.BG_SKY
+	environment.background_mode = Environment.BG_COLOR
+	environment.background_color = Color("#2b211b")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#d8c6a9")
-	environment.ambient_light_energy = 0.62
+	environment.ambient_light_color = Color("#e6d5bb")
+	environment.ambient_light_energy = 0.85
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	world_environment.environment = environment
 	add_child(world_environment)
 
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
-	light.light_energy = 0.7
+	light.light_energy = 0.45
 	light.shadow_enabled = true
+	light.shadow_blur = 3.0
 	add_child(light)
 
-	for position in [Vector3(-4.0, 4.2, 0.0), Vector3(0.0, 4.2, 0.0), Vector3(4.0, 4.2, 0.0)]:
+	for position in [Vector3(-4.0, 3.6, 0.0), Vector3(0.0, 3.6, 0.0), Vector3(4.0, 3.6, 0.0)]:
 		var lamp := OmniLight3D.new()
 		lamp.position = position
-		lamp.light_color = Color("#ffd39a")
-		lamp.light_energy = 1.25
-		lamp.omni_range = 8.0
+		lamp.light_color = Color("#ffe2b8")
+		lamp.light_energy = 1.0
+		lamp.omni_range = 9.0
+		lamp.omni_attenuation = 1.6
 		add_child(lamp)
 
 
@@ -96,9 +99,9 @@ func _build_seating() -> void:
 
 
 func _build_decor() -> void:
-	for x in [-7.4, 7.4]:
+	for x in [-8.84, 8.84]:
 		_add_box("Window glass", Vector3(0.08, 2.5, 3.0), Vector3(x, 2.25, -2.1), _glass_material(), false)
-		_add_box("Window sill", Vector3(0.4, 0.12, 3.2), Vector3(x, 1.0, -2.1), _dark_wood, false)
+		_add_box("Window sill", Vector3(0.4, 0.12, 3.2), Vector3(x * 0.98, 1.0, -2.1), _dark_wood, false)
 	_add_box("Shelf", Vector3(2.8, 0.14, 0.45), Vector3(5.6, 2.4, -5.3), _wood)
 	for x in [4.8, 5.6, 6.4]:
 		_add_cylinder("Plant pot", 0.24, 0.34, Vector3(x, 2.65, -5.3), _terracotta)
